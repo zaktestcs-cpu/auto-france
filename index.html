@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AutoFrance Premium - Votre concessionnaire de confiance. Trouvez la voiture de vos rêves parmi notre sélection de véhicules premium." />
+  <title>AutoFrance Premium - Voitures d'occasion de qualité</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#" class="nav__logo">
+        <span class="nav__logo-icon">&#9670;</span>
+        Auto<span class="nav__logo-accent">France</span> Premium
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#catalogue" class="nav__link">Catalogue</a></li>
+        <li><a href="#avantages" class="nav__link">Avantages</a></li>
+        <li><a href="#temoignages" class="nav__link">Avis clients</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+        <li><a href="tel:+33123456789" class="nav__link nav__link--cta">&#128222; 01 23 45 67 89</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="accueil">
+      <div class="hero__bg">
+        <div class="hero__shape hero__shape--1"></div>
+        <div class="hero__shape hero__shape--2"></div>
+        <div class="hero__shape hero__shape--3"></div>
+      </div>
+      <div class="hero__content container">
+        <div class="hero__badge">&#10003; Plus de 500 véhicules en stock</div>
+        <h1 class="hero__title">
+          Trouvez la voiture<br />
+          <span class="hero__title-accent">de vos rêves</span>
+        </h1>
+        <p class="hero__subtitle">
+          Votre concessionnaire premium en France. Sélection rigoureuse, garantie 12 mois,
+          financement sur mesure et livraison partout en France.
+        </p>
+        <div class="hero__actions">
+          <a href="#catalogue" class="btn btn--primary btn--lg">Voir nos véhicules</a>
+          <a href="#contact" class="btn btn--outline btn--lg">Nous contacter</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <span class="hero__stat-value">500+</span>
+            <span class="hero__stat-label">Véhicules</span>
+          </div>
+          <div class="hero__stat-divider"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-value">12 mois</span>
+            <span class="hero__stat-label">Garantie</span>
+          </div>
+          <div class="hero__stat-divider"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-value">4.9 &#9733;</span>
+            <span class="hero__stat-label">Satisfaction</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__scroll">
+        <span>Découvrir</span>
+        <div class="hero__scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- ========== CATALOGUE ========== -->
+    <section class="catalogue section" id="catalogue">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__badge">Notre sélection</span>
+          <h2 class="section__title">Catalogue de véhicules</h2>
+          <p class="section__subtitle">Des voitures soigneusement sélectionnées pour vous offrir le meilleur rapport qualité-prix.</p>
+        </div>
+
+        <!-- Filtres -->
+        <div class="filters" id="filters">
+          <div class="filters__row">
+            <div class="filter__group">
+              <label class="filter__label">Marque</label>
+              <select class="filter__select" id="filterMarque">
+                <option value="">Toutes les marques</option>
+                <option value="Peugeot">Peugeot</option>
+                <option value="Renault">Renault</option>
+                <option value="Citroën">Citroën</option>
+                <option value="BMW">BMW</option>
+                <option value="Mercedes">Mercedes</option>
+                <option value="Volkswagen">Volkswagen</option>
+                <option value="Audi">Audi</option>
+                <option value="Tesla">Tesla</option>
+                <option value="Dacia">Dacia</option>
+              </select>
+            </div>
+            <div class="filter__group">
+              <label class="filter__label">Carburant</label>
+              <select class="filter__select" id="filterCarburant">
+                <option value="">Tous</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Essence">Essence</option>
+                <option value="Hybride">Hybride</option>
+                <option value="Électrique">Électrique</option>
+                <option value="GPL">GPL</option>
+              </select>
+            </div>
+            <div class="filter__group">
+              <label class="filter__label">Année min.</label>
+              <select class="filter__select" id="filterAnnee">
+                <option value="">Toutes</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+              </select>
+            </div>
+            <button class="btn btn--ghost filter__reset" id="filterReset">&#10005; Réinitialiser</button>
+          </div>
+          <div class="filter__group filter__group--full">
+            <label class="filter__label">
+              Prix maximum : <span id="priceDisplay" class="filter__price-display">45 000 €</span>
+            </label>
+            <div class="range__wrapper">
+              <span class="range__min">5 000 €</span>
+              <input type="range" class="filter__range" id="filterPrix" min="5000" max="45000" value="45000" step="500" />
+              <span class="range__max">45 000 €</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Résultats -->
+        <div class="catalogue__info">
+          <span id="resultCount" class="catalogue__count">9 véhicules trouvés</span>
+          <div class="catalogue__sort">
+            <label for="sortBy">Trier par :</label>
+            <select id="sortBy" class="filter__select filter__select--sm">
+              <option value="default">Défaut</option>
+              <option value="prix-asc">Prix croissant</option>
+              <option value="prix-desc">Prix décroissant</option>
+              <option value="annee">Année</option>
+              <option value="km">Kilométrage</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grille de cartes -->
+        <div class="cars__grid" id="carsGrid">
+          <!-- Généré par JS -->
+        </div>
+
+        <div class="catalogue__empty" id="catalogueEmpty" style="display:none;">
+          <span class="catalogue__empty-icon">&#128663;</span>
+          <p>Aucun véhicule ne correspond à vos critères.</p>
+          <button class="btn btn--primary" id="resetFromEmpty">Réinitialiser les filtres</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== AVANTAGES ========== -->
+    <section class="avantages section" id="avantages">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__badge">Nos engagements</span>
+          <h2 class="section__title">Pourquoi nous choisir ?</h2>
+          <p class="section__subtitle">AutoFrance Premium s'engage pour votre satisfaction à chaque étape de votre achat.</p>
+        </div>
+        <div class="avantages__grid">
+          <div class="avantage__card">
+            <div class="avantage__icon avantage__icon--1">&#128737;</div>
+            <h3 class="avantage__title">Garantie 12 mois</h3>
+            <p class="avantage__text">Tous nos véhicules sont garantis 12 mois pièces et main-d'œuvre. Roulez l'esprit tranquille avec une couverture complète.</p>
+          </div>
+          <div class="avantage__card">
+            <div class="avantage__icon avantage__icon--2">&#10003;</div>
+            <h3 class="avantage__title">Contrôle technique OK</h3>
+            <p class="avantage__text">Chaque véhicule est livré avec un contrôle technique récent et un bilan mécanique complet réalisé par nos experts.</p>
+          </div>
+          <div class="avantage__card">
+            <div class="avantage__icon avantage__icon--3">&#128179;</div>
+            <h3 class="avantage__title">Financement disponible</h3>
+            <p class="avantage__text">Profitez de nos solutions de financement flexibles avec des taux compétitifs. Réponse de principe en 24h.</p>
+          </div>
+          <div class="avantage__card">
+            <div class="avantage__icon avantage__icon--4">&#128666;</div>
+            <h3 class="avantage__title">Livraison en France</h3>
+            <p class="avantage__text">Nous livrons votre véhicule partout en France métropolitaine. Service de livraison premium inclus dans le prix.</p>
+          </div>
+          <div class="avantage__card">
+            <div class="avantage__icon avantage__icon--5">&#128269;</div>
+            <h3 class="avantage__title">Inspection 150 points</h3>
+            <p class="avantage__text">Notre protocole d'inspection en 150 points garantit que chaque véhicule respecte nos standards de qualité premium.</p>
+          </div>
+          <div class="avantage__card">
+            <div class="avantage__icon avantage__icon--6">&#128100;</div>
+            <h3 class="avantage__title">Reprise de votre véhicule</h3>
+            <p class="avantage__text">Nous reprenons votre véhicule actuel à sa juste valeur. Estimation gratuite en ligne ou en concession sous 24h.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TEMOIGNAGES ========== -->
+    <section class="temoignages section" id="temoignages">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__badge">Ce qu'ils disent</span>
+          <h2 class="section__title">Avis de nos clients</h2>
+          <p class="section__subtitle">La satisfaction de nos clients est notre priorité absolue. Découvrez leurs témoignages.</p>
+        </div>
+        <div class="temoignages__grid">
+          <div class="temoignage__card">
+            <div class="temoignage__stars">
+              <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+            </div>
+            <blockquote class="temoignage__text">
+              "Expérience exceptionnelle ! J'ai acheté ma BMW Série 3 chez AutoFrance Premium et le service était impeccable. L'équipe a été très professionnelle et transparente sur l'historique du véhicule. La livraison à domicile était un vrai plus !"
+            </blockquote>
+            <div class="temoignage__author">
+              <div class="temoignage__avatar">JM</div>
+              <div class="temoignage__info">
+                <span class="temoignage__name">Jean-Marc Lefebvre</span>
+                <span class="temoignage__location">&#128205; Lyon, Auvergne-Rhône-Alpes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="temoignage__card temoignage__card--featured">
+            <div class="temoignage__stars">
+              <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+            </div>
+            <blockquote class="temoignage__text">
+              "Ma Tesla Model 3 est parfaite ! Toute la procédure en ligne était simple et rapide. La garantie 12 mois m'a vraiment rassuré pour mon premier achat de véhicule électrique. Je recommande vivement AutoFrance Premium !"
+            </blockquote>
+            <div class="temoignage__author">
+              <div class="temoignage__avatar">SC</div>
+              <div class="temoignage__info">
+                <span class="temoignage__name">Sophie Chen</span>
+                <span class="temoignage__location">&#128205; Paris, Île-de-France</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="temoignage__card">
+            <div class="temoignage__stars">
+              <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+            </div>
+            <blockquote class="temoignage__text">
+              "Le financement proposé était très compétitif. J'ai pu acquérir mon Audi A4 sans difficulté grâce à leur équipe dédiée. Contrôle technique récent, véhicule en parfait état. 100% satisfait de mon achat !"
+            </blockquote>
+            <div class="temoignage__author">
+              <div class="temoignage__avatar">PR</div>
+              <div class="temoignage__info">
+                <span class="temoignage__name">Pierre Rousseau</span>
+                <span class="temoignage__location">&#128205; Bordeaux, Nouvelle-Aquitaine</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="temoignages__rating">
+          <div class="rating__score">4.9</div>
+          <div class="rating__stars">
+            <span class="star star--lg">&#9733;</span><span class="star star--lg">&#9733;</span><span class="star star--lg">&#9733;</span><span class="star star--lg">&#9733;</span><span class="star star--lg">&#9733;</span>
+          </div>
+          <div class="rating__info">
+            <strong>Excellent</strong> — Basé sur <strong>247 avis vérifiés</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="contact__wrapper">
+          <div class="contact__info">
+            <span class="section__badge">Parlons-nous</span>
+            <h2 class="section__title section__title--left">Contactez-nous</h2>
+            <p class="contact__text">Notre équipe de conseillers est disponible pour répondre à toutes vos questions et vous accompagner dans votre projet d'achat.</p>
+
+            <div class="contact__details">
+              <div class="contact__detail">
+                <span class="contact__detail-icon">&#128205;</span>
+                <div>
+                  <strong>Adresse</strong>
+                  <span>42 Avenue des Champs-Élysées<br/>75008 Paris, France</span>
+                </div>
+              </div>
+              <div class="contact__detail">
+                <span class="contact__detail-icon">&#128222;</span>
+                <div>
+                  <strong>Téléphone</strong>
+                  <span><a href="tel:+33123456789">01 23 45 67 89</a></span>
+                </div>
+              </div>
+              <div class="contact__detail">
+                <span class="contact__detail-icon">&#9993;</span>
+                <div>
+                  <strong>Email</strong>
+                  <span><a href="mailto:contact@autofrance-premium.fr">contact@autofrance-premium.fr</a></span>
+                </div>
+              </div>
+              <div class="contact__detail">
+                <span class="contact__detail-icon">&#128336;</span>
+                <div>
+                  <strong>Horaires</strong>
+                  <span>Lun–Sam : 9h–19h<br/>Dimanche : sur RDV</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact__form-wrapper">
+            <form class="contact__form" id="contactForm" novalidate>
+              <div class="form__row">
+                <div class="form__group">
+                  <label class="form__label" for="nom">Nom complet *</label>
+                  <input type="text" id="nom" name="nom" class="form__input" placeholder="Jean Dupont" required />
+                  <span class="form__error" id="nomError"></span>
+                </div>
+                <div class="form__group">
+                  <label class="form__label" for="email">Email *</label>
+                  <input type="email" id="email" name="email" class="form__input" placeholder="jean@exemple.fr" required />
+                  <span class="form__error" id="emailError"></span>
+                </div>
+              </div>
+              <div class="form__row">
+                <div class="form__group">
+                  <label class="form__label" for="telephone">Téléphone</label>
+                  <input type="tel" id="telephone" name="telephone" class="form__input" placeholder="06 12 34 56 78" />
+                </div>
+                <div class="form__group">
+                  <label class="form__label" for="voiture">Véhicule intéressé</label>
+                  <select id="voiture" name="voiture" class="form__input form__select">
+                    <option value="">Sélectionnez un véhicule</option>
+                    <option value="Peugeot 3008 GT">Peugeot 3008 GT — 35 900 €</option>
+                    <option value="Renault Clio V">Renault Clio V — 16 500 €</option>
+                    <option value="Citroën C5 X">Citroën C5 X — 38 200 €</option>
+                    <option value="BMW Série 3">BMW Série 3 — 42 900 €</option>
+                    <option value="Mercedes Classe A">Mercedes Classe A — 33 500 €</option>
+                    <option value="Volkswagen Golf 8">Volkswagen Golf 8 — 28 700 €</option>
+                    <option value="Audi A4">Audi A4 — 39 500 €</option>
+                    <option value="Tesla Model 3">Tesla Model 3 — 41 900 €</option>
+                    <option value="Dacia Sandero">Dacia Sandero — 12 900 €</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form__group">
+                <label class="form__label" for="message">Message *</label>
+                <textarea id="message" name="message" class="form__input form__textarea" placeholder="Décrivez votre projet d'achat, vos questions..." required></textarea>
+                <span class="form__error" id="messageError"></span>
+              </div>
+              <div class="form__group form__group--checkbox">
+                <input type="checkbox" id="rgpd" name="rgpd" required />
+                <label for="rgpd" class="form__label form__label--checkbox">J'accepte que mes données soient utilisées pour me recontacter (RGPD) *</label>
+                <span class="form__error" id="rgpdError"></span>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+                <span class="btn__text">Envoyer ma demande</span>
+                <span class="btn__loader" style="display:none;">&#8987; Envoi...</span>
+              </button>
+              <div class="form__success" id="formSuccess" style="display:none;">
+                <span>&#10003;</span> Merci ! Votre demande a été envoyée. Nous vous répondrons sous 24h.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#" class="nav__logo">
+            <span class="nav__logo-icon">&#9670;</span>
+            Auto<span class="nav__logo-accent">France</span> Premium
+          </a>
+          <p class="footer__brand-text">Votre concessionnaire automobile de confiance depuis 2010. Qualité, transparence et service premium.</p>
+          <div class="footer__social">
+            <a href="#" class="social__link" aria-label="Facebook">&#402;</a>
+            <a href="#" class="social__link" aria-label="Instagram">&#9638;</a>
+            <a href="#" class="social__link" aria-label="Twitter">&#10013;</a>
+            <a href="#" class="social__link" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Navigation</h4>
+          <ul class="footer__links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#catalogue">Catalogue</a></li>
+            <li><a href="#avantages">Nos avantages</a></li>
+            <li><a href="#temoignages">Avis clients</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Services</h4>
+          <ul class="footer__links">
+            <li><a href="#contact">Estimation reprise</a></li>
+            <li><a href="#contact">Financement</a></li>
+            <li><a href="#contact">Livraison à domicile</a></li>
+            <li><a href="#contact">Garantie étendue</a></li>
+            <li><a href="#contact">Assurance auto</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Contact</h4>
+          <address class="footer__address">
+            42 Avenue des Champs-Élysées<br />
+            75008 Paris, France<br />
+            <a href="tel:+33123456789">&#128222; 01 23 45 67 89</a><br />
+            <a href="mailto:contact@autofrance-premium.fr">&#9993; contact@autofrance-premium.fr</a>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2024 AutoFrance Premium. Tous droits réservés.</p>
+        <div class="footer__legal">
+          <a href="#">Mentions légales</a>
+          <a href="#">Politique de confidentialité</a>
+          <a href="#">CGV</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top button -->
+  <button class="scroll-top" id="scrollTop" aria-label="Retour en haut">&#8679;</button>
+
+  <!-- Modal détail voiture -->
+  <div class="modal" id="carModal" role="dialog" aria-modal="true">
+    <div class="modal__overlay" id="modalOverlay"></div>
+    <div class="modal__content">
+      <button class="modal__close" id="modalClose" aria-label="Fermer">&#10005;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

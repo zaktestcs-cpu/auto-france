@@ -1,5 +1,8 @@
-
-# Claude Wrapper Bootstrap
 .claude/
 agents/
 logs/
+.cloudstation/
+*.log
+*.tmp
+.DS_Store
+node_modules/
